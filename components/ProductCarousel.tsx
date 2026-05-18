@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -31,19 +31,19 @@ export default function ProductCarousel({ products }: ProductCarouselProps) {
   const itemsPerPage = 4;
   const totalPages = Math.max(1, Math.ceil(products.length / itemsPerPage));
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
     setCurrentIndex((prev) => (prev + 1) % totalPages);
     setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [isAnimating, totalPages]);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
     setCurrentIndex((prev) => (prev - 1 + totalPages) % totalPages);
     setTimeout(() => setIsAnimating(false), 500);
-  };
+  }, [isAnimating, totalPages]);
 
   const goToSlide = (index: number) => {
     if (isAnimating || index === currentIndex) return;
@@ -58,7 +58,7 @@ export default function ProductCarousel({ products }: ProductCarouselProps) {
       nextSlide();
     }, 5000);
     return () => clearInterval(timer);
-  }, [currentIndex, totalPages]);
+  }, [nextSlide]);
 
   // Calculer les produits visibles
   const startIndex = currentIndex * itemsPerPage;
@@ -107,6 +107,8 @@ export default function ProductCarousel({ products }: ProductCarouselProps) {
                         src={product.image_url}
                         alt={product.name}
                         fill
+                        priority={index === 0}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                         className="object-contain p-3 group-hover:scale-110 transition-transform duration-500"
                       />
                     ) : (

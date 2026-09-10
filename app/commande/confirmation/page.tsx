@@ -2,13 +2,12 @@ import { db } from '@/lib/db';
 import Link from 'next/link';
 
 interface PageProps {
-  searchParams: Promise<{ id?: string }> | { id?: string };
+  searchParams: Promise<{ id?: string }>;
 }
 
 export default async function ConfirmationPage({ searchParams }: PageProps) {
-  const resolvedSearchParams = await Promise.resolve(searchParams);
-  const orderId = resolvedSearchParams.id;
-  
+  const { id: orderId } = await searchParams;
+
   if (!orderId) {
     return (
       <div className="py-12 px-4 max-w-2xl mx-auto min-h-screen text-center">
@@ -40,7 +39,7 @@ export default async function ConfirmationPage({ searchParams }: PageProps) {
     LEFT JOIN products p ON oi.product_id = p.id
     WHERE oi.order_id = $1
   `, [parseInt(orderId)]);
-  
+
   const items = itemsResult.rows;
 
   return (

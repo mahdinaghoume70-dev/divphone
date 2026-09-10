@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Smartphone, Cpu, Camera, Battery, ChevronRight, Star, Truck, Shield, RotateCcw, Headphones } from 'lucide-react';
-
+export const dynamic = 'force-dynamic';
 export default async function Home() {
   const products = await db.getFeaturedProducts();
   const allProducts = await db.getProducts();

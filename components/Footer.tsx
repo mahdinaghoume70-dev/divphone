@@ -25,7 +25,7 @@ export default function Footer() {
                 <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-cyan-500 border-b-[8px] border-b-transparent"></div>
               </div>
               <span className="text-2xl">
-                <span className="text-cyan-400">div</span>Phone
+                <span className="text-cyan-400">Sum</span>Phone
               </span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">

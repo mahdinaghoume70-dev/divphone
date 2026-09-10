@@ -24,7 +24,7 @@ export default function Navbar() {
   const navLinks = [
     { href: '/', label: 'Accueil' },
     { href: '/services', label: 'Services' },
-    { href: '/a-propos', label: 'À propos' },
+    { href: '/promos', label: 'Promos' },
     { href: '/contact', label: 'Contact' },
   ];
 
@@ -44,7 +44,7 @@ export default function Navbar() {
               <div className="w-0 h-0 border-t-[6px] border-t-transparent border-l-[12px] border-l-cyan-500 border-b-[6px] border-b-transparent"></div>
             </div>
             <span className="text-xl font-light">
-              <span className="text-cyan-600 font-normal">div</span>
+              <span className="text-cyan-600 font-normal">Sam</span>
               <span className="text-gray-600">Phone</span>
             </span>
           </Link>

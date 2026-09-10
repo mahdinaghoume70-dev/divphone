@@ -1,8 +1,7 @@
 import { db } from '@/lib/db';
 import Link from 'next/link';
-import { Plus, Edit, Eye, Package } from 'lucide-react';
+import { Plus, Edit, Eye, Package, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-import DeleteButton from '@/components/DeleteButton';
 
 export default async function AdminProduits() {
   const products = await db.getProducts();
@@ -146,10 +145,13 @@ export default async function AdminProduits() {
                     >
                       <Edit className="w-4 h-4" />
                     </Link>
-                    {/* ⬇️ REMPLACER PAR COMPONENT CLIENT */}
-                    <form action={`/api/admin/produits/${product.id}/supprimer`} method="POST">
-                      <DeleteButton />
-                    </form>
+                    <Link 
+                      href={`/admin/produits/supprimer/${product.id}`}
+                      className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition"
+                      title="Supprimer"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Link>
                   </div>
                 </td>
               </tr>

@@ -23,10 +23,10 @@ export default async function ServicesPage() {
             Tous les produits
           </Link>
           <Link href="#iphone" className="px-6 py-2 bg-gray-200 text-gray-700 rounded-full font-medium hover:bg-gray-900 hover:text-white transition">
-            <span className="mr-2">🍎</span>iPhone
+            <span className="mr-2"></span>iPhone
           </Link>
           <Link href="#samsung" className="px-6 py-2 bg-blue-100 text-blue-700 rounded-full font-medium hover:bg-blue-600 hover:text-white transition">
-            <span className="mr-2">📱</span>Samsung
+            <span className="mr-2"></span>Samsung
           </Link>
         </div>
 
@@ -47,9 +47,7 @@ export default async function ServicesPage() {
         {/* Section iPhone */}
         <section id="iphone" className="mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center">
-              <span className="text-white text-lg">🍎</span>
-            </div>
+          
             <h2 className="text-2xl font-bold text-gray-800">iPhone</h2>
             <span className="bg-gray-200 text-gray-600 px-3 py-1 rounded-full text-sm">
               {iphoneProducts.length} produits
@@ -66,9 +64,7 @@ export default async function ServicesPage() {
         {/* Section Samsung */}
         <section id="samsung" className="mb-16">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
-              <span className="text-white text-lg">📱</span>
-            </div>
+       
             <h2 className="text-2xl font-bold text-gray-800">Samsung Galaxy</h2>
             <span className="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">
               {samsungProducts.length} produits

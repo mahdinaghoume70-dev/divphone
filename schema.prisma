@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nom       String
+  email     String   @unique
+  password  String
+  role      String   @default("admin")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model Categorie {
+  id       Int       @id @default(autoincrement())
+  nom      String
+  slug     String    @unique
+  produits Produit[]
+}
+
+model Produit {
+  id          Int      @id @default(autoincrement())
+  nom         String
+  description String?
+  prix        Decimal  @db.Decimal(10, 2)
+  prixPromo   Decimal? @map("prix_promo") @db.Decimal(10, 2)
+  stock       Int      @default(0)
+  image       String?
+  images      String[] // Tableau d'images (PostgreSQL array)
+  marque      String
+  badge       String?  @default("none") // "new", "promo", "none"
+  estActif    Boolean  @default(true) @map("est_actif")
+  categorieId Int?     @map("categorie_id")
+  categorie   Categorie? @relation(fields: [categorieId], references: [id])
+  lignes      LigneCommande[]
+}
+
+model Commande {
+  id              Int      @id @default(autoincrement())
+  numeroCommande  String   @unique @map("numero_commande")
+  clientNom       String   @map("client_nom")
+  clientEmail     String   @map("client_email")
+  clientTelephone String   @map("client_telephone")
+  clientAdresse   String   @map("client_adresse")
+  clientVille     String   @map("client_ville")
+  statut          String   @default("en_attente")
+  total           Decimal  @db.Decimal(10, 2)
+  notes           String?
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  lignes          LigneCommande[]
+}
+
+model LigneCommande {
+  id            Int      @id @default(autoincrement())
+  quantite      Int
+  prixUnitaire  Decimal  @map("prix_unitaire") @db.Decimal(10, 2)
+  sousTotal     Decimal  @map("sous_total") @db.Decimal(10, 2)
+  commandeId    Int      @map("commande_id")
+  produitId     Int      @map("produit_id")
+  commande      Commande @relation(fields: [commandeId], references: [id], onDelete: Cascade)
+  produit       Produit  @relation(fields: [produitId], references: [id])
+}

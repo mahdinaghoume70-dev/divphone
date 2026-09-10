@@ -137,9 +137,11 @@ export const db = {
   
   // ⬇️ SUPPRIMER PRODUIT
   deleteProduct: async (id: number) => {
-    await pool.query('DELETE FROM products WHERE id = $1', [id]);
-  },
-  
+  // Supprimer d'abord les références dans order_items
+  await pool.query('DELETE FROM order_items WHERE product_id = $1', [id]);
+  // Puis supprimer le produit
+  await pool.query('DELETE FROM products WHERE id = $1', [id]);
+},
   // ========== CONTACT ==========
   
   createContact: async (name: string, email: string, message: string) => {

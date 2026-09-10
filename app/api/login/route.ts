@@ -6,7 +6,35 @@ const ADMIN_PASSWORD = 'admin123';
 
 export async function POST(request: Request) {
   try {
-    const { email, password } = await request.json();
+    // Vérifier que le body existe et n'est pas vide
+    const contentType = request.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      return NextResponse.json(
+        { error: 'Content-Type doit être application/json' },
+        { status: 400 }
+      );
+    }
+
+    const body = await request.text();
+    
+    if (!body || body.trim() === '') {
+      return NextResponse.json(
+        { error: 'Le corps de la requête est vide' },
+        { status: 400 }
+      );
+    }
+
+    let data;
+    try {
+      data = JSON.parse(body);
+    } catch {
+      return NextResponse.json(
+        { error: 'Format JSON invalide' },
+        { status: 400 }
+      );
+    }
+
+    const { email, password } = data;
 
     if (!email || !password) {
       return NextResponse.json(

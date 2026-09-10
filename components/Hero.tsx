@@ -57,7 +57,7 @@ export default function Hero() {
           Bienvenue chez
           <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
-            divPhone
+            SamPhone
           </span>
         </h1>
 

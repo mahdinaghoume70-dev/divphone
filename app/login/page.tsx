@@ -52,7 +52,7 @@ export default function LoginPage() {
               <div className="w-0 h-0 border-t-[8px] border-t-transparent border-l-[14px] border-l-cyan-400 border-b-[8px] border-b-transparent"></div>
             </div>
             <span className="text-2xl font-bold">
-              <span className="text-cyan-600">div</span>
+              <span className="text-cyan-600">Sam</span>
               <span className="text-gray-800">Phone</span>
             </span>
           </div>
